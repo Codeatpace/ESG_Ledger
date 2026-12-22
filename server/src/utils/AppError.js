@@ -1,0 +1,11 @@
+// Custom error class for consistent error responses
+// Centralises error structure with statusCode and message
+export class AppError extends Error {
+  constructor(message, statusCode) {
+    super(message);
+    this.statusCode = statusCode;
+    this.isOperational = true; // Distinguishes operational errors from programming errors
+    
+    Error.captureStackTrace(this, this.constructor);
+  }
+}
