@@ -33,7 +33,7 @@ export default function ReviewQueue() {
     }
 
     try {
-      await api.patch(`/records/${recordId}/review`, { action, comment }, token);
+      await api.patch(`/records/${recordId}/review`, { action, comment: comment }, token);
       setReviewing(null);
       setComment('');
       fetchRecords();

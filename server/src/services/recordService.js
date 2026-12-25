@@ -111,13 +111,25 @@ export const updateRecord = async (recordId, data, userId) => {
   // Update with ordered writes for consistency
   // Trade-off: Without replica set for transactions, we use ordered writes
   // In production with replica set, this should be a transaction
+  const updateFields = {
+    ...data,
+    factorSnapshot,
+    emissionsTco2e
+  };
+  
+  // Auto-set unit and scope from factor if factorId changed
+  if (data.factorId && data.factorId !== record.factorSnapshot.factorId.toString()) {
+    updateFields.unit = factorSnapshot.unit;
+    updateFields.scope = factorSnapshot.scope;
+  } else {
+    // Keep existing unit and scope if factor didn't change
+    updateFields.unit = record.unit;
+    updateFields.scope = record.scope;
+  }
+  
   const updatedRecord = await Record.findByIdAndUpdate(
     recordId,
-    {
-      ...data,
-      factorSnapshot,
-      emissionsTco2e
-    },
+    updateFields,
     { new: true }
   );
   

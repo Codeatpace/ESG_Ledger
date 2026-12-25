@@ -26,6 +26,10 @@ export default function MyRecords() {
     }
   };
 
+  const handleEdit = (recordId) => {
+    navigate(`/records/${recordId}/edit`);
+  };
+
   if (loading) return <div style={{ textAlign: 'center', padding: '20px' }}>Loading...</div>;
   if (error) return <div style={{ color: 'red', padding: '20px' }}>{error}</div>;
 
@@ -77,13 +81,26 @@ export default function MyRecords() {
                     >
                       History
                     </button>
-                    {record.status === 'DRAFT' && user?.role === 'maker' && (
+                    {(record.status === 'DRAFT' || record.status === 'REJECTED') && user?.role === 'maker' && (
                       <button
                         onClick={() => handleSubmit(record._id)}
-                        style={{ padding: '4px 8px', cursor: 'pointer', background: '#28a745', color: 'white', border: 'none' }}
+                        style={{ padding: '4px 8px', cursor: 'pointer', background: '#28a745', color: 'white', border: 'none', marginRight: '5px' }}
                       >
                         Submit
                       </button>
+                    )}
+                    {(record.status === 'DRAFT' || record.status === 'REJECTED') && user?.role === 'maker' && (
+                      <button
+                        onClick={() => handleEdit(record._id)}
+                        style={{ padding: '4px 8px', cursor: 'pointer', background: '#007bff', color: 'white', border: 'none', marginRight: '5px' }}
+                      >
+                        Edit
+                      </button>
+                    )}
+                    {record.status === 'REJECTED' && record.reviewComment && (
+                      <span style={{ fontSize: '12px', color: '#dc3545', marginLeft: '10px' }}>
+                        Comment: {record.reviewComment}
+                      </span>
                     )}
                   </td>
                 </tr>
