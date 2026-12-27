@@ -7,7 +7,7 @@ export default function Dashboard() {
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const { token } = useAuth();
+  const { token, user } = useAuth();
 
   useEffect(() => {
     const fetchSummary = async () => {
@@ -39,7 +39,9 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1 style={{ marginBottom: '20px' }}>Dashboard</h1>
+      <h1 style={{ marginBottom: '20px' }}>
+        {user?.role === 'maker' ? 'My Dashboard' : 'My Approvals Dashboard'}
+      </h1>
       
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '30px' }}>
         <div style={{ background: '#e3f2fd', padding: '20px', borderRadius: '8px' }}>

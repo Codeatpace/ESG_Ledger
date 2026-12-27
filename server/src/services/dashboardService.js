@@ -1,9 +1,18 @@
 import { Record } from '../models/index.js';
 
-export const getDashboardSummary = async () => {
+export const getDashboardSummary = async (user) => {
   // Rule: Dashboard shows only APPROVED records
+  // Makers see only their created records, checkers see only their approved records
+  const matchQuery = { status: 'APPROVED' };
+  
+  if (user.role === 'maker') {
+    matchQuery.createdBy = user._id;
+  } else if (user.role === 'checker') {
+    matchQuery.reviewedBy = user._id;
+  }
+  
   const pipeline = [
-    { $match: { status: 'APPROVED' } },
+    { $match: matchQuery },
     {
       $group: {
         _id: null,
