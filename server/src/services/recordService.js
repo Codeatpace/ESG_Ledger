@@ -195,6 +195,11 @@ export const reviewRecord = async (recordId, reviewerId, action, comment) => {
     reviewComment: comment || null
   };
   
+  // Set wasRejected flag when rejecting (never unset it)
+  if (action === 'reject') {
+    updateData.wasRejected = true;
+  }
+  
   const result = await Record.findOneAndUpdate(
     { _id: recordId, status: 'SUBMITTED', createdBy: { $ne: reviewerId } },
     updateData,

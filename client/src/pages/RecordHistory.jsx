@@ -77,52 +77,64 @@ export default function RecordHistory() {
               background: '#ddd' 
             }}></div>
             
-            {history.map((log, index) => (
-              <div key={log._id} style={{ position: 'relative', marginBottom: '25px' }}>
-                <div style={{ 
-                  position: 'absolute', 
-                  left: '-23px', 
-                  top: '5px', 
-                  width: '12px', 
-                  height: '12px', 
-                  borderRadius: '50%', 
-                  background: '#007bff' 
-                }}></div>
-                
-                <div style={{ background: '#f5f5f5', padding: '15px', borderRadius: '4px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                    <strong style={{ color: '#007bff' }}>{log.action}</strong>
-                    <span style={{ fontSize: '12px', color: '#666' }}>
-                      {new Date(log.createdAt).toLocaleString()}
-                    </span>
-                  </div>
+            {history.map((log, index) => {
+              const isRejection = log.action === 'REJECT';
+              const isApproval = log.action === 'APPROVE';
+              
+              return (
+                <div key={log._id} style={{ position: 'relative', marginBottom: '25px' }}>
+                  <div style={{ 
+                    position: 'absolute', 
+                    left: '-23px', 
+                    top: '5px', 
+                    width: '12px', 
+                    height: '12px', 
+                    borderRadius: '50%', 
+                    background: isRejection ? '#dc3545' : isApproval ? '#28a745' : '#007bff' 
+                  }}></div>
                   
-                  <div style={{ marginBottom: '8px' }}>
-                    <span style={{ fontSize: '14px', color: '#666' }}>User: </span>
-                    <span>{log.userId?.name} ({log.userId?.email})</span>
-                  </div>
-                  
-                  {log.details && Object.keys(log.details).length > 0 && (
-                    <div>
-                      <span style={{ fontSize: '14px', color: '#666' }}>Details: </span>
-                      <pre style={{ 
-                        background: '#fff', 
-                        padding: '10px', 
-                        margin: '5px 0 0 0', 
-                        fontSize: '12px', 
-                        overflow: 'auto' 
-                      }}>
-                        {JSON.stringify(log.details, null, 2)}
-                      </pre>
+                  <div style={{ 
+                    background: isRejection ? '#ffebee' : isApproval ? '#e8f5e9' : '#f5f5f5', 
+                    padding: '15px', 
+                    borderRadius: '4px',
+                    border: isRejection ? '1px solid #dc3545' : isApproval ? '1px solid #28a745' : 'none'
+                  }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
+                      <strong style={{ color: isRejection ? '#dc3545' : isApproval ? '#28a745' : '#007bff' }}>
+                        {log.action}
+                      </strong>
+                      <span style={{ fontSize: '12px', color: '#666' }}>
+                        {new Date(log.createdAt).toLocaleString()}
+                      </span>
                     </div>
-                  )}
                   
-                  <div style={{ marginTop: '10px', fontSize: '11px', color: '#999' }}>
-                    Hash: {log.hash}
+                    <div style={{ marginBottom: '8px' }}>
+                      <span style={{ fontSize: '14px', color: '#666' }}>User: </span>
+                      <span>{log.userId?.name} ({log.userId?.email})</span>
+                    </div>
+                  
+                    {log.details && Object.keys(log.details).length > 0 && (
+                      <div>
+                        <span style={{ fontSize: '14px', color: '#666' }}>Details: </span>
+                        <pre style={{ 
+                          background: '#fff', 
+                          padding: '10px', 
+                          margin: '5px 0 0 0', 
+                          fontSize: '12px', 
+                          overflow: 'auto' 
+                        }}>
+                          {JSON.stringify(log.details, null, 2)}
+                        </pre>
+                      </div>
+                    )}
+                  
+                    <div style={{ marginTop: '10px', fontSize: '11px', color: '#999' }}>
+                      Hash: {log.hash}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}

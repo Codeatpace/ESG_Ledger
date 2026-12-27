@@ -64,15 +64,29 @@ export default function MyRecords() {
                   <td style={{ padding: '12px' }}>{record.activityValue} {record.unit}</td>
                   <td style={{ padding: '12px' }}>{record.emissionsTco2e.toFixed(2)}</td>
                   <td style={{ padding: '12px' }}>
-                    <span style={{ 
-                      background: statusColors[record.status], 
-                      color: 'white', 
-                      padding: '4px 8px', 
-                      borderRadius: '4px', 
-                      fontSize: '12px' 
-                    }}>
-                      {record.status}
-                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ 
+                        background: statusColors[record.status], 
+                        color: 'white', 
+                        padding: '4px 8px', 
+                        borderRadius: '4px', 
+                        fontSize: '12px' 
+                      }}>
+                        {record.status}
+                      </span>
+                      {record.wasRejected && (
+                        <span style={{ 
+                          background: '#fff3cd', 
+                          color: '#856404', 
+                          padding: '2px 6px', 
+                          borderRadius: '4px', 
+                          fontSize: '10px',
+                          border: '1px solid #ffc107'
+                        }}>
+                          Previously Rejected
+                        </span>
+                      )}
+                    </div>
                   </td>
                   <td style={{ padding: '12px' }}>
                     <button
@@ -96,11 +110,6 @@ export default function MyRecords() {
                       >
                         Edit
                       </button>
-                    )}
-                    {record.status === 'REJECTED' && record.reviewComment && (
-                      <span style={{ fontSize: '12px', color: '#dc3545', marginLeft: '10px' }}>
-                        Comment: {record.reviewComment}
-                      </span>
                     )}
                   </td>
                 </tr>

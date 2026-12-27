@@ -73,6 +73,10 @@ const recordSchema = new mongoose.Schema({
   reviewComment: {
     type: String,
     trim: true
+  },
+  wasRejected: {
+    type: Boolean,
+    default: false
   }
 }, {
   timestamps: true
